@@ -55,6 +55,12 @@
     <symbol id="icon-reset" viewBox="0 0 24 24">
       <path d="M4.5 10A8 8 0 1 1 6 17M4.5 4.5V10H10"></path>
     </symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24">
+      <path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M8.7 4.3L12 7.4l3.3-3.1M8.7 19.7L12 16.6l3.3 3.1M4.3 11.3L7.4 12l-3.1 3.3M19.7 11.3L16.6 12l3.1 3.3"></path>
+    </symbol>
+    <symbol id="icon-crystal" viewBox="0 0 24 24">
+      <path d="M12 2.8l6.8 6.8-6.8 11.6-6.8-11.6zM5.2 9.6h13.6M12 2.8v18.4"></path>
+    </symbol>
     <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"></path></symbol>
     <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"></path></symbol>
     <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
@@ -93,6 +99,10 @@
       </nav>
 
       <div class="header-actions">
+        <button class="icon-btn quest-trigger" id="openQuest" type="button" aria-label="Открыть миссию «Полярный сигнал»" title="Миссия «Полярный сигнал»">
+          <svg class="icon"><use href="#icon-snow"></use></svg>
+          <span class="quest-badge" id="questBadge">!</span>
+        </button>
         <button class="icon-btn" id="openSearch" type="button" aria-label="Открыть поиск" title="Поиск (Ctrl + K)">
           <svg class="icon"><use href="#icon-search"></use></svg>
         </button>
@@ -125,24 +135,27 @@
       <div class="hero">
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="hero-content container">
-          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Полярная ночь · 68°58′ N · Мурманск</p>
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Кибер-зима 2099 · Полярная ночь · Мурманск</p>
           <h1 id="heroTitle" class="reveal">Небо полярной ночи —<br><span>в ваших руках</span></h1>
           <p class="hero-lead reveal">
             POLARIS — интерактивная астрономическая обсерватория. Исследуйте карту звёздного неба,
             наблюдайте за планетами, следите за фазами Луны и открывайте космос в фотографиях NASA.
           </p>
           <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#sky">
+            <button class="btn btn-primary" type="button" data-quest-open>
+              <svg class="icon"><use href="#icon-snow"></use></svg>
+              Начать миссию
+            </button>
+            <a class="btn btn-ghost" href="#sky">
               Исследовать небо
               <svg class="icon"><use href="#icon-arrow"></use></svg>
             </a>
-            <a class="btn btn-ghost" href="#solar">Солнечная система</a>
           </div>
           <ul class="hero-stats reveal">
             <li><strong>16</strong><span>созвездий</span></li>
             <li><strong>8</strong><span>планет</span></li>
             <li><strong>15</strong><span>фото NASA</span></li>
-            <li><strong>24/7</strong><span>без сервера</span></li>
+            <li><strong>8</strong><span>криокристаллов</span></li>
           </ul>
         </div>
         <div class="hero-scroll" aria-hidden="true"><span></span>листайте вниз</div>
@@ -150,6 +163,29 @@
       </div>
 
       <div class="home-body container">
+        <section class="quest-banner glass reveal" id="questBanner" aria-labelledby="questBannerTitle">
+          <span class="quest-banner-glow" aria-hidden="true"></span>
+          <span class="quest-emblem" aria-hidden="true">
+            <svg class="icon"><use href="#icon-snow"></use></svg>
+          </span>
+          <div class="quest-banner-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> 31 декабря 2099 · цифровое полярное сияние</p>
+            <h2 id="questBannerTitle">Миссия «Полярный сигнал»</h2>
+            <p>Магнитная буря рассинхронизировала восемь криокристаллов данных. Соберите их в четырёх модулях обсерватории и запустите новогоднее сияние над Арктикой.</p>
+            <p class="quest-banner-status" id="questBannerStatus">Соберите 8 криокристаллов за 5 минут.</p>
+          </div>
+          <div class="quest-banner-side">
+            <div class="quest-banner-progress">
+              <strong id="questBannerCount">0 / 8</strong>
+              <span>криокристаллов</span>
+            </div>
+            <button class="btn btn-primary" id="questBannerBtn" type="button">
+              <svg class="icon"><use href="#icon-snow"></use></svg>
+              <span>Начать миссию</span>
+            </button>
+          </div>
+        </section>
+
         <div class="home-cards">
           <article class="glass card info-card reveal">
             <div class="card-icon"><svg class="icon"><use href="#icon-spark"></use></svg></div>
@@ -441,6 +477,28 @@
     </section>
   </main>
 
+  <!-- ==================== HUD МИССИИ ==================== -->
+  <aside class="quest-hud" id="questHud" aria-label="Прогресс миссии «Полярный сигнал»" hidden>
+    <div class="quest-hud-head">
+      <span class="quest-hud-kicker"><svg class="icon"><use href="#icon-snow"></use></svg> Полярный сигнал</span>
+      <span class="quest-timer" id="questTimer" role="timer">05:00</span>
+    </div>
+    <div class="quest-hud-bar"><span id="questHudFill"></span></div>
+    <div class="quest-hud-mid">
+      <div class="quest-crystals" id="questCrystals" aria-hidden="true"></div>
+      <strong class="quest-hud-count" id="questHudCount">0 / 8</strong>
+    </div>
+    <p class="quest-hud-task" id="questHudTask">Выберите модуль и соберите первые криокристаллы.</p>
+    <div class="quest-hud-actions">
+      <button class="btn btn-small btn-ghost" id="questPauseBtn" type="button">Пауза</button>
+      <button class="btn btn-small btn-ghost" id="questOpenHud" type="button">Миссия</button>
+      <button class="btn btn-small btn-primary quest-finish" id="questFinish" type="button" hidden>
+        <svg class="icon"><use href="#icon-spark"></use></svg>
+        Запустить сияние
+      </button>
+    </div>
+  </aside>
+
   <footer class="site-footer">
     <div class="footer-grid container">
       <div class="footer-brand">
@@ -450,7 +508,7 @@
           </span>
           <span class="brand-text"><span class="brand-name">POLARIS</span><span class="brand-sub">winter observatory</span></span>
         </a>
-        <p>Интерактивная обсерватория зимнего неба. Учебный проект по веб-разработке.</p>
+        <p>Интерактивная обсерватория зимнего неба и миссия «Полярный сигнал». Учебный проект по веб-разработке.</p>
       </div>
 
       <div class="footer-col">
@@ -553,6 +611,14 @@
           <input type="checkbox" class="switch-input" data-setting="reduceMotion">
           <span class="switch" aria-hidden="true"></span>
         </label>
+        <label class="setting-row">
+          <span>
+            <strong>Звук миссии</strong>
+            <small>Короткие сигналы при сборе кристаллов</small>
+          </span>
+          <input type="checkbox" class="switch-input" data-setting="sound">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
       </div>
 
       <p class="panel-note panel-note--block">
@@ -626,6 +692,86 @@
     </div>
   </div>
 
+  <!-- ==================== МИССИЯ «ПОЛЯРНЫЙ СИГНАЛ» ==================== -->
+  <div class="overlay" id="questOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <div class="modal quest-modal" role="dialog" aria-modal="true" aria-labelledby="questTitle">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Закрыть окно миссии">
+        <svg class="icon"><use href="#icon-close"></use></svg>
+      </button>
+
+      <div class="quest-modal-body">
+        <div class="quest-modal-head">
+        <span class="quest-emblem quest-emblem--large" aria-hidden="true">
+          <svg class="icon"><use href="#icon-snow"></use></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Кибер-зима · 31 декабря 2099</p>
+          <h3 id="questTitle">Полярный сигнал</h3>
+          <p class="quest-modal-lead">Восстановите цифровое полярное сияние — главную новогоднюю иллюминацию Арктики.</p>
+        </div>
+      </div>
+
+      <p class="quest-story">
+        Станция POLARIS готовится включить сияние над Мурманском, но магнитная буря рассинхронизировала
+        восемь криокристаллов данных. У вас есть пять минут, чтобы собрать их в четырёх модулях
+        обсерватории и запустить сигнал. Каждый стабилизированный модуль добавляет 15 секунд.
+      </p>
+
+      <div class="quest-module-grid" id="questModules"></div>
+
+      <div class="quest-rules">
+        <div>
+          <h4>Как играть</h4>
+          <ul>
+            <li>Соберите по два разных кристалла в каждом модуле — всего восемь.</li>
+            <li>Карта неба: выберите два объекта. Солнечная система: откройте две планеты.</li>
+            <li>Наблюдения: измените дату Луны и выберите город. Галерея: откройте два снимка.</li>
+            <li>Когда все кристаллы собраны, нажмите «Запустить сияние».</li>
+          </ul>
+        </div>
+        <div class="quest-panel-stats" id="questPanelStats"></div>
+      </div>
+
+        <p class="quest-panel-note">Таймер останавливается, пока открыто это окно или любой другой диалог.</p>
+      </div>
+
+      <div class="quest-modal-actions">
+        <button class="btn btn-primary" id="questPanelPrimary" type="button">
+          <svg class="icon"><use href="#icon-snow"></use></svg>
+          <span>Начать миссию</span>
+        </button>
+        <button class="btn btn-ghost" id="questPanelRestart" type="button" hidden>Начать заново</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== РЕЗУЛЬТАТ МИССИИ ==================== -->
+  <div class="overlay quest-result-overlay" id="questResultOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <div class="modal quest-result-modal" role="dialog" aria-modal="true" aria-labelledby="questResultTitle">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Закрыть результат миссии">
+        <svg class="icon"><use href="#icon-close"></use></svg>
+      </button>
+      <div class="quest-confetti" id="questConfetti" aria-hidden="true"></div>
+      <span class="quest-result-emblem" id="questResultEmblem" aria-hidden="true">
+        <svg class="icon"><use href="#icon-snow"></use></svg>
+      </span>
+      <p class="eyebrow" id="questResultKicker">Миссия завершена</p>
+      <h3 id="questResultTitle">Сигнал восстановлен</h3>
+      <p class="quest-result-text" id="questResultText"></p>
+      <div class="quest-result-stats" id="questResultStats"></div>
+      <p class="quest-result-best" id="questResultBest"></p>
+      <div class="quest-result-actions">
+        <button class="btn btn-primary" id="questResultAgain" type="button">
+          <svg class="icon"><use href="#icon-reset"></use></svg>
+          <span>Играть снова</span>
+        </button>
+        <button class="btn btn-ghost" type="button" data-close>Продолжить изучение</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <noscript>
@@ -637,5 +783,6 @@
   <script src="js/sky-map.js"></script>
   <script src="js/planets.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/quest.js"></script>
 </body>
 </html>

@@ -229,6 +229,12 @@
     var planet = planetById[id];
     if (!planet) return;
 
+    document.dispatchEvent(
+      new CustomEvent("polaris:discover", {
+        detail: { module: "solar", id: planet.id, title: planet.name }
+      })
+    );
+
     var overlay = document.getElementById("planetOverlay");
     var image = document.getElementById("planetModalImg");
     var badge = document.getElementById("planetModalBadge");

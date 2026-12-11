@@ -22,7 +22,8 @@
   var DEFAULT_SETTINGS = {
     snow: true,
     background: true,
-    reduceMotion: false
+    reduceMotion: false,
+    sound: true
   };
 
   var CATEGORY_LABELS = {
@@ -917,6 +918,9 @@
     syncFavoriteButtons: syncFavoriteButtons,
     openObject: openObject,
     showRoute: showRoute,
+    getSettings: function () {
+      return Object.assign({}, settings);
+    },
     categoryLabel: function (category) {
       return CATEGORY_LABELS[category] || "Космос";
     },

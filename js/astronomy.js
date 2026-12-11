@@ -635,6 +635,14 @@
 
   /* ---------- Инициализация ---------- */
 
+  function announceObservation(id, title) {
+    document.dispatchEvent(
+      new CustomEvent("polaris:discover", {
+        detail: { module: "observatory", id: id, title: title }
+      })
+    );
+  }
+
   function init() {
     var select = document.getElementById("citySelect");
     if (select) {
@@ -645,6 +653,8 @@
       select.addEventListener("change", function () {
         state.cityId = select.value;
         renderSun();
+        var city = getCity(state.cityId);
+        announceObservation("city", city ? city.name : "Город наблюдения");
       });
     }
 
@@ -656,6 +666,7 @@
         if (!parsed) return;
         state.date = parsed;
         renderMoon(parsed);
+        announceObservation("moon-date", "Фаза Луны на выбранную дату");
       });
     }
 
@@ -665,6 +676,7 @@
         state.date = new Date();
         if (dateInput) dateInput.value = toInputValue(state.date);
         renderMoon(state.date);
+        announceObservation("moon-date", "Фаза Луны на выбранную дату");
       });
     }
 

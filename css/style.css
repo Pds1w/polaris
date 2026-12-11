@@ -2907,6 +2907,724 @@ input[type="date"]:hover {
 
 /* ---------- Фокус и уменьшение движения ---------- */
 
+/* ==========================================================================
+   Миссия «Полярный сигнал» — кибер-зима 2099
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+body.quest-active #main {
+  padding-bottom: 150px;
+}
+
+body.quest-victory .aurora {
+  opacity: 1;
+}
+
+body.quest-victory .aurora-band--1,
+body.quest-victory .aurora-band--2,
+body.quest-victory .aurora-band--3 {
+  opacity: 0.72;
+  animation-duration: 8s;
+}
+
+.quest-trigger .icon {
+  color: var(--ice);
+}
+
+.quest-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #7ef0d0;
+  color: #06201c;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 12px rgba(126, 240, 208, 0.45);
+}
+
+.quest-badge[data-state="playing"] {
+  background: var(--ice);
+  color: #07101d;
+}
+
+.quest-badge[data-state="ready"],
+.quest-badge[data-state="won"] {
+  background: #ffe9a8;
+  color: #2a2108;
+}
+
+.quest-badge[data-state="lost"] {
+  background: var(--danger);
+  color: #2c0b0b;
+}
+
+/* ---------- Баннер на главной ---------- */
+
+.quest-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 28px;
+  padding: 26px 30px;
+  overflow: hidden;
+  border-color: rgba(126, 240, 208, 0.28);
+  background:
+    linear-gradient(120deg, rgba(7, 31, 38, 0.82), rgba(14, 18, 44, 0.78) 58%, rgba(32, 16, 54, 0.74));
+}
+
+.quest-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 49.6%, rgba(126, 240, 208, 0.08) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(0deg, transparent 0 49.6%, rgba(126, 240, 208, 0.06) 49.6% 50.4%, transparent 50.4%);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at 78% 50%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 78% 50%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.quest-banner-glow {
+  position: absolute;
+  right: -8%;
+  top: -70%;
+  width: 52%;
+  height: 220%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(126, 240, 208, 0.2), rgba(167, 139, 250, 0.1) 45%, transparent 70%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.quest-emblem {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(126, 240, 208, 0.42);
+  border-radius: 20px;
+  background: radial-gradient(circle at 35% 28%, rgba(126, 240, 208, 0.26), rgba(8, 24, 32, 0.76));
+  color: #c9fff1;
+  box-shadow: inset 0 0 22px rgba(126, 240, 208, 0.14), 0 0 28px rgba(126, 240, 208, 0.12);
+}
+
+.quest-emblem .icon {
+  width: 32px;
+  height: 32px;
+}
+
+.quest-emblem--large {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+}
+
+.quest-banner-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.quest-banner-copy .eyebrow {
+  margin-bottom: 9px;
+  color: #a9ffe8;
+}
+
+.quest-banner-copy .eyebrow-dot {
+  background: #7ef0d0;
+  box-shadow: 0 0 10px #7ef0d0;
+}
+
+.quest-banner-copy h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+}
+
+.quest-banner-copy > p {
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.quest-banner-status {
+  margin-top: 8px;
+  color: #bfffe9 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.quest-banner-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.quest-banner-progress {
+  text-align: right;
+}
+
+.quest-banner-progress strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: #dffcff;
+}
+
+.quest-banner-progress span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-dim);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quest-banner.is-ready {
+  border-color: rgba(255, 233, 168, 0.5);
+  box-shadow: 0 0 50px rgba(255, 233, 168, 0.08);
+}
+
+.quest-banner.is-ready .quest-banner-progress strong {
+  color: #ffe9a8;
+}
+
+.quest-banner.is-lost {
+  border-color: rgba(255, 157, 157, 0.32);
+}
+
+.quest-banner.is-lost .quest-banner-status {
+  color: var(--danger) !important;
+}
+
+/* ---------- HUD миссии ---------- */
+
+.quest-hud {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 320px;
+  padding: 16px;
+  border: 1px solid rgba(126, 240, 208, 0.3);
+  border-radius: 20px;
+  background:
+    linear-gradient(160deg, rgba(10, 30, 39, 0.94), rgba(7, 13, 26, 0.96));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(126, 240, 208, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: quest-in 0.4s var(--ease);
+}
+
+.quest-hud.is-pulse {
+  animation: quest-pulse 0.5s ease;
+}
+
+.quest-hud.is-ready {
+  border-color: rgba(255, 233, 168, 0.55);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 38px rgba(255, 233, 168, 0.13);
+}
+
+.quest-hud.is-paused {
+  border-color: rgba(150, 205, 255, 0.18);
+}
+
+.quest-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quest-hud-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a9ffe8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quest-hud-kicker .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.quest-timer {
+  color: #eafcff;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.quest-timer.is-low {
+  color: #ffb4b4;
+  animation: quest-low 1s ease-in-out infinite;
+}
+
+.quest-timer.is-paused {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quest-hud-bar {
+  height: 6px;
+  margin: 11px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(150, 205, 255, 0.12);
+}
+
+.quest-hud-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7ef0d0, #a5e0ff, #a78bfa);
+  box-shadow: 0 0 12px rgba(126, 240, 208, 0.45);
+  transition: width 0.35s var(--ease);
+}
+
+.quest-hud-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quest-crystals {
+  display: flex;
+  gap: 6px;
+}
+
+.quest-crystal {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(150, 205, 255, 0.35);
+  border-radius: 2px;
+  background: rgba(150, 205, 255, 0.05);
+  transform: rotate(45deg);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quest-crystal.is-filled {
+  border-color: #bfffe9;
+  background: linear-gradient(135deg, #effffb, #7ef0d0);
+  box-shadow: 0 0 9px rgba(126, 240, 208, 0.65);
+}
+
+.quest-hud-count {
+  color: var(--ice);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quest-hud-task {
+  min-height: 34px;
+  margin: 10px 0 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.quest-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quest-hud-actions .btn {
+  flex: 1 1 auto;
+  padding: 9px 12px;
+  font-size: 11px;
+}
+
+.quest-finish {
+  flex-basis: 100%;
+  color: #07101d;
+}
+
+/* ---------- Окно миссии ---------- */
+
+.quest-modal {
+  display: flex;
+  flex-direction: column;
+  max-width: 840px;
+  max-height: min(92vh, 900px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.quest-modal-body {
+  padding: 32px 32px 0;
+  overflow-y: auto;
+}
+
+.quest-modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding-right: 38px;
+}
+
+.quest-modal-head h3 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.quest-modal-lead {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.quest-story {
+  margin: 22px 0;
+  padding: 15px 18px;
+  border-left: 2px solid #7ef0d0;
+  border-radius: 0 12px 12px 0;
+  background: rgba(126, 240, 208, 0.055);
+  color: #c7d9ea;
+  font-size: 13.5px;
+}
+
+.quest-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.quest-module {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(8, 18, 32, 0.55);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.quest-module-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(126, 240, 208, 0.22);
+  border-radius: 11px;
+  background: rgba(126, 240, 208, 0.06);
+  color: #a9ffe8;
+}
+
+.quest-module-icon .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.quest-module h4 {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.quest-module p {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.quest-module-count {
+  margin-left: auto;
+  color: var(--ice);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quest-module.is-complete {
+  border-color: rgba(126, 240, 208, 0.45);
+  background: rgba(126, 240, 208, 0.07);
+}
+
+.quest-module.is-complete .quest-module-count {
+  color: #7ef0d0;
+}
+
+.quest-module-bar {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  left: 14px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(150, 205, 255, 0.12);
+}
+
+.quest-module-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #7ef0d0;
+  transition: width 0.3s ease;
+}
+
+.quest-rules {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.quest-rules h4 {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.quest-rules ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.quest-rules li + li {
+  margin-top: 4px;
+}
+
+.quest-panel-stats {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.quest-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(8, 18, 32, 0.45);
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.quest-stat strong {
+  color: var(--text);
+  font-size: 12px;
+  text-align: right;
+}
+
+.quest-stat--accent strong {
+  color: #ffe9a8;
+}
+
+.quest-panel-note {
+  margin-top: 14px;
+  color: var(--muted-dim);
+  font-size: 11px;
+}
+
+.quest-modal-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0;
+  padding: 16px 32px 24px;
+  border-top: 1px solid var(--line);
+  background: rgba(6, 12, 24, 0.96);
+}
+
+/* ---------- Результат миссии ---------- */
+
+.quest-result-modal {
+  max-width: 620px;
+  padding: 36px 34px 30px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.quest-result-overlay.is-win .quest-result-modal {
+  border-color: rgba(126, 240, 208, 0.5);
+  box-shadow: 0 0 90px rgba(126, 240, 208, 0.12), 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+.quest-result-overlay.is-loss .quest-result-modal {
+  border-color: rgba(255, 157, 157, 0.34);
+}
+
+.quest-result-emblem {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(126, 240, 208, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(126, 240, 208, 0.22), rgba(8, 18, 32, 0.7));
+  color: #c9fff1;
+}
+
+.quest-result-overlay.is-win .quest-result-emblem {
+  animation: quest-pulse 2.5s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(126, 240, 208, 0.18);
+}
+
+.quest-result-overlay.is-loss .quest-result-emblem {
+  border-color: rgba(255, 157, 157, 0.3);
+  background: radial-gradient(circle at 35% 28%, rgba(255, 157, 157, 0.16), rgba(8, 18, 32, 0.7));
+  color: #ffb4b4;
+}
+
+.quest-result-emblem .icon {
+  width: 44px;
+  height: 44px;
+}
+
+.quest-result-modal h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.quest-result-text {
+  max-width: 48ch;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.quest-result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 22px 0 12px;
+}
+
+.quest-result-stats div {
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(8, 18, 32, 0.5);
+}
+
+.quest-result-stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quest-result-stats strong {
+  display: block;
+  margin-top: 4px;
+  color: #eafcff;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.quest-result-best {
+  min-height: 20px;
+  color: #ffe9a8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quest-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.quest-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.quest-confetti span {
+  position: absolute;
+  top: -14px;
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: quest-confetti 2.2s ease-in forwards;
+}
+
+@keyframes quest-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes quest-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(126, 240, 208, 0);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(126, 240, 208, 0.28);
+  }
+}
+
+@keyframes quest-low {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes quest-confetti {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 20px), 360px, 0) rotate(560deg);
+  }
+}
+
 body.reduce-motion *,
 body.reduce-motion *::before,
 body.reduce-motion *::after {

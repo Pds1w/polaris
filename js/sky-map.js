@@ -535,6 +535,19 @@
     if (window.Polaris) {
       window.Polaris.syncFavoriteButtons();
     }
+
+    // Сигнал для миссии «Полярный сигнал»: выбор объекта на карте.
+    if (state.selected) {
+      var detail =
+        state.selected.type === "star"
+          ? {
+              module: "sky",
+              id: constellation.id + ":" + state.selected.starIndex,
+              title: constellation.stars[state.selected.starIndex].name
+            }
+          : { module: "sky", id: constellation.id, title: constellation.name };
+      document.dispatchEvent(new CustomEvent("polaris:discover", { detail: detail }));
+    }
   }
 
   function renderConstellationInfo(constellation) {

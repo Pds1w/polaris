@@ -231,6 +231,12 @@
     })[0];
     if (!item) return;
 
+    document.dispatchEvent(
+      new CustomEvent("polaris:discover", {
+        detail: { module: "gallery", id: item.id, title: item.title }
+      })
+    );
+
     var overlay = document.getElementById("lightboxOverlay");
     var image = document.getElementById("lightboxImg");
     var badge = document.getElementById("lightboxBadge");
