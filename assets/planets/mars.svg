@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="mars" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#ffc39a"/>
+      <stop offset=".45" stop-color="#d66a3e"/>
+      <stop offset="1" stop-color="#6d2a17"/>
+    </radialGradient>
+    <radialGradient id="marsShade" cx="50%" cy="50%" r="50%">
+      <stop offset=".7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </radialGradient>
+    <clipPath id="marsClip"><circle cx="120" cy="120" r="82"/></clipPath>
+  </defs>
+  <circle cx="120" cy="120" r="82" fill="url(#mars)"/>
+  <g clip-path="url(#marsClip)">
+    <path d="M58 112c18-16 46-12 58 2 10 12 2 26-14 30-18 5-34 16-48 8-12-7-10-28 4-40z" fill="#8f3b23" opacity=".55"/>
+    <path d="M142 76c16-8 34 2 40 16 5 12-6 18-20 16-14-2-24 8-34 0-8-8 2-25 14-32z" fill="#a34a2b" opacity=".4"/>
+    <path d="M120 156c16-4 32 6 34 18 2 10-10 18-26 16-14-2-26-10-26-20 0-6 8-12 18-14z" fill="#8e3a21" opacity=".45"/>
+    <ellipse cx="120" cy="43" rx="30" ry="10" fill="#fff" opacity=".75"/>
+    <ellipse cx="120" cy="198" rx="22" ry="8" fill="#fff" opacity=".45"/>
+  </g>
+  <circle cx="120" cy="120" r="82" fill="url(#marsShade)"/>
+</svg>

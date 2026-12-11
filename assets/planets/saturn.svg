@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="saturn" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#fff2cd"/>
+      <stop offset=".5" stop-color="#e3c58b"/>
+      <stop offset="1" stop-color="#8a6a3c"/>
+    </radialGradient>
+    <radialGradient id="saturnShade" cx="50%" cy="50%" r="50%">
+      <stop offset=".7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".4"/>
+    </radialGradient>
+    <clipPath id="saturnClip"><circle cx="120" cy="120" r="62"/></clipPath>
+    <clipPath id="ringFront"><rect x="0" y="120" width="240" height="120"/></clipPath>
+  </defs>
+  <g transform="rotate(-18 120 120)">
+    <ellipse cx="120" cy="120" rx="108" ry="26" fill="none" stroke="#cbb787" stroke-width="12" opacity=".55"/>
+    <ellipse cx="120" cy="120" rx="94" ry="21" fill="none" stroke="#e9dcb8" stroke-width="5" opacity=".5"/>
+  </g>
+  <circle cx="120" cy="120" r="62" fill="url(#saturn)"/>
+  <g clip-path="url(#saturnClip)">
+    <path d="M50 98h140v9H50z" fill="#c6a66c" opacity=".4"/>
+    <path d="M50 116h140v7H50z" fill="#f9efd4" opacity=".5"/>
+    <path d="M50 130h140v9H50z" fill="#b7955e" opacity=".35"/>
+    <path d="M50 146h140v7H50z" fill="#f3e4bd" opacity=".4"/>
+    <ellipse cx="96" cy="84" rx="32" ry="10" fill="#fff" opacity=".25"/>
+  </g>
+  <circle cx="120" cy="120" r="62" fill="url(#saturnShade)"/>
+  <g clip-path="url(#ringFront)">
+    <g transform="rotate(-18 120 120)">
+      <ellipse cx="120" cy="120" rx="108" ry="26" fill="none" stroke="#d8c796" stroke-width="12" opacity=".85"/>
+      <ellipse cx="120" cy="120" rx="94" ry="21" fill="none" stroke="#f1e7c8" stroke-width="5" opacity=".8"/>
+    </g>
+  </g>
+</svg>

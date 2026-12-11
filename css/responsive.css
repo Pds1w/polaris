@@ -1,0 +1,616 @@
+/* ==========================================================================
+   POLARIS — адаптивность
+   Диапазон: 360–1920 px. Мобильное меню, одноколоночные сетки, компактные панели.
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .nav-link {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .home-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-card {
+    min-height: 220px;
+  }
+
+  .sky-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-nav {
+    display: none;
+  }
+
+  .burger {
+    display: inline-grid;
+  }
+
+  .mobile-nav {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    border-top: 1px solid transparent;
+    background: rgba(5, 10, 19, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: max-height 0.4s var(--ease), border-color 0.3s ease;
+  }
+
+  .mobile-nav.is-open {
+    max-height: 420px;
+    border-top-color: var(--line);
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 28px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobile-link span {
+    color: var(--muted-dim);
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-link.is-active {
+    background: rgba(165, 224, 255, 0.07);
+    color: var(--ice-bright);
+  }
+
+  .sky-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sky-panel {
+    height: auto;
+    min-height: 260px;
+    max-height: none;
+  }
+
+  .sky-empty {
+    padding: 42px 20px;
+  }
+
+  .astro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .events-card {
+    grid-column: auto;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .hero {
+    height: auto;
+    min-height: 730px;
+  }
+
+  .hero-content {
+    padding-top: calc(var(--header-h) + 64px);
+    padding-bottom: 110px;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .home-cards {
+    margin-top: -42px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-note {
+    max-width: none;
+    text-align: left;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: calc(var(--header-h) + 40px);
+  }
+
+  .page-head-badges {
+    padding-bottom: 0;
+  }
+
+  .about-strip {
+    flex-wrap: wrap;
+  }
+
+  .planet-modal {
+    max-height: 92vh;
+  }
+
+  .planet-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-modal-visual {
+    min-height: 230px;
+    padding: 24px;
+  }
+
+  .planet-modal-visual img {
+    width: 190px;
+  }
+
+  .planet-modal-info {
+    padding: 28px 24px;
+  }
+
+  .lightbox-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .lightbox-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  #favoritesOverlay,
+  #settingsOverlay {
+    justify-content: center;
+  }
+
+  .side-panel {
+    max-width: 100%;
+    border-right: 1px solid var(--line-strong);
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    min-height: 680px;
+    background-position: center 38%;
+  }
+
+  .hero-content {
+    padding-top: calc(var(--header-h) + 48px);
+    padding-bottom: 90px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .hero-lead {
+    font-size: 0.94rem;
+  }
+
+  .hero-stats {
+    margin-top: 34px;
+  }
+
+  .hero-stats li {
+    padding: 0 16px;
+  }
+
+  .hero-stats strong {
+    font-size: 17px;
+  }
+
+  .hero-stats span {
+    font-size: 8.5px;
+  }
+
+  .hero-credit {
+    display: none;
+  }
+
+  .home-body {
+    padding-bottom: 64px;
+  }
+
+  .quick-section {
+    margin-top: 56px;
+  }
+
+  .quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-card {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .about-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 40px;
+    padding: 22px;
+  }
+
+  .gallery-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .events-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .event-item {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 2px;
+  }
+
+  .event-status {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -6px;
+    padding: 3px 9px;
+  }
+
+  .event-item.is-next {
+    margin: 0;
+    padding: 14px;
+  }
+
+  .tool-group {
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .tool-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 15px;
+  }
+
+  .tool-btn--wide {
+    font-size: 10px;
+  }
+
+  .toggle-pill span {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .sky-toolbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .sky-stage {
+    height: clamp(430px, 58vh, 560px);
+  }
+
+  .sky-panel {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .sky-empty {
+    padding: 26px 10px;
+  }
+
+  .sky-hint {
+    display: none;
+  }
+
+  .solar-stage {
+    padding: 6px;
+  }
+
+  .solar-pause {
+    top: 12px;
+    right: 12px;
+    padding: 8px 12px;
+  }
+
+  .solar-hint {
+    display: none;
+  }
+
+  .planet-name {
+    font-size: 8px;
+  }
+
+  .sun-times {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .overlay {
+    padding: 14px;
+  }
+
+  .search-panel {
+    padding: 22px 18px;
+  }
+
+  .search-results {
+    max-height: 42vh;
+  }
+
+  .search-field kbd {
+    display: none;
+  }
+
+  .modal-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .lightbox-body {
+    padding: 20px;
+  }
+
+  .planet-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .panel-head {
+    padding: 24px 20px 14px;
+  }
+
+  .settings-list {
+    padding: 0 20px;
+  }
+
+  .panel-note--block {
+    margin: 18px 20px;
+  }
+
+  .panel-foot {
+    padding: 16px 20px 22px;
+  }
+
+  .favorites-list {
+    padding: 0 14px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand-mark svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 640px;
+  }
+
+  .hero-actions {
+    gap: 9px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-stats {
+    gap: 14px 0;
+  }
+
+  .hero-stats li {
+    width: 50%;
+    padding: 0 10px;
+  }
+
+  .hero-stats li:nth-child(3) {
+    margin-top: 10px;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero-stats li:nth-child(4) {
+    margin-top: 10px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .page-head {
+    padding-top: calc(var(--header-h) + 28px);
+  }
+
+  .page-lead {
+    font-size: 13px;
+  }
+
+  .sky-stage {
+    height: 400px;
+  }
+
+  .sky-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .planet-name {
+    display: none;
+  }
+
+  .solar-pause .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .planet-chips {
+    gap: 6px;
+  }
+
+  .planet-chip {
+    padding: 7px 11px;
+    font-size: 10.5px;
+  }
+
+  .moon-large #moonCanvas {
+    width: 168px;
+    height: 168px;
+  }
+
+  .sun-times {
+    grid-template-columns: 1fr;
+  }
+
+  .date-row {
+    flex-direction: column;
+  }
+
+  .date-row .btn {
+    width: 100%;
+  }
+
+  .event-item {
+    grid-template-columns: 54px 1fr;
+  }
+
+  .event-day {
+    font-size: 17px;
+  }
+
+  .event-copy h4 {
+    font-size: 13px;
+  }
+
+  .gallery-copy {
+    padding: 14px;
+  }
+
+  .lightbox-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .planet-modal-info {
+    padding: 24px 18px;
+  }
+
+  .planet-modal-visual {
+    min-height: 200px;
+  }
+
+  .planet-modal-visual img {
+    width: 160px;
+  }
+
+  .search-panel h3 {
+    font-size: 1.2rem;
+  }
+
+  .toast {
+    width: calc(100% - 40px);
+    text-align: center;
+    font-size: 11px;
+  }
+}

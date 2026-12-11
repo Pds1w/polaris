@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="mercury" cx="34%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#e3ddd2"/>
+      <stop offset=".5" stop-color="#a19a90"/>
+      <stop offset="1" stop-color="#423e39"/>
+    </radialGradient>
+    <radialGradient id="mercuryShade" cx="50%" cy="50%" r="50%">
+      <stop offset=".72" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="82" fill="url(#mercury)"/>
+  <g fill="#5b564f" opacity=".55">
+    <circle cx="92" cy="88" r="14"/>
+    <circle cx="132" cy="70" r="8"/>
+    <circle cx="155" cy="112" r="10"/>
+    <circle cx="74" cy="132" r="9"/>
+    <circle cx="103" cy="158" r="16"/>
+    <circle cx="146" cy="160" r="7"/>
+    <circle cx="168" cy="88" r="6"/>
+    <circle cx="62" cy="102" r="6"/>
+  </g>
+  <g fill="#f2ede4" opacity=".25">
+    <circle cx="89" cy="84" r="10"/>
+    <circle cx="100" cy="154" r="12"/>
+    <circle cx="151" cy="108" r="7"/>
+  </g>
+  <circle cx="120" cy="120" r="82" fill="url(#mercuryShade)"/>
+</svg>
