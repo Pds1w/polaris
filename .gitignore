@@ -1,0 +1,23 @@
+# Операционные системы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы и IDE
+.vscode/
+.idea/
+*.swp
+
+# Зависимости и сборка
+node_modules/
+dist/
+build/
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.bak
+
+# Локальные результаты тестов
+test-results/
+screenshots-temp/
