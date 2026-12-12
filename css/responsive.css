@@ -659,7 +659,7 @@
 
 @media (max-width: 720px) {
   body.quest-active #main {
-    padding-bottom: 190px;
+    padding-bottom: 215px;
   }
 
   .quest-banner {
@@ -748,7 +748,7 @@
   }
 
   body.quest-active .toast {
-    bottom: 184px;
+    bottom: 220px;
   }
 }
 
@@ -850,5 +850,67 @@
     max-width: 130px;
     overflow: hidden;
     white-space: nowrap;
+  }
+}
+
+/* ---------- Кибер-слой и стабилизация сигнала ---------- */
+
+@media (max-width: 720px) {
+  .signal-modal {
+    padding: 24px 18px;
+  }
+
+  .signal-actions .btn {
+    width: 100%;
+  }
+
+  .quest-garland {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-terminal {
+    overflow: hidden;
+    font-size: 9.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .quest-lights {
+    padding: 0 10px;
+  }
+
+  .quest-hud-meta {
+    font-size: 8px;
+  }
+
+  .quest-log {
+    max-height: 56px;
+    font-size: 9.5px;
+  }
+
+  .signal-modal {
+    padding: 22px 14px;
+  }
+
+  .signal-track-bar {
+    height: 24px;
+  }
+
+  .signal-track-top {
+    font-size: 8px;
+  }
+
+  .signal-timer {
+    font-size: 19px;
+  }
+
+  .signal-hint {
+    font-size: 10.5px;
+  }
+
+  .quest-newyear {
+    font-size: 12px;
   }
 }

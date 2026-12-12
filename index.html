@@ -136,6 +136,7 @@
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="hero-content container">
           <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Кибер-зима 2099 · Полярная ночь · Мурманск</p>
+          <p class="hero-terminal reveal" aria-hidden="true"><span>&gt;</span> polaris.signal --restore --date 31.12.2099<i class="hero-caret"></i></p>
           <h1 id="heroTitle" class="reveal">Небо полярной ночи —<br><span>в ваших руках</span></h1>
           <p class="hero-lead reveal">
             POLARIS — интерактивная астрономическая обсерватория. Исследуйте карту звёздного неба,
@@ -165,6 +166,7 @@
       <div class="home-body container">
         <section class="quest-banner glass reveal" id="questBanner" aria-labelledby="questBannerTitle">
           <span class="quest-banner-glow" aria-hidden="true"></span>
+          <span class="quest-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="quest-emblem" aria-hidden="true">
             <svg class="icon"><use href="#icon-snow"></use></svg>
           </span>
@@ -488,6 +490,10 @@
       <div class="quest-crystals" id="questCrystals" aria-hidden="true"></div>
       <strong class="quest-hud-count" id="questHudCount">0 / 8</strong>
     </div>
+    <div class="quest-hud-meta">
+      <span id="questSignal">SIGNAL 00%</span>
+      <span id="questNodes">NODE 00/08</span>
+    </div>
     <p class="quest-hud-task" id="questHudTask">Выберите модуль и соберите первые криокристаллы.</p>
     <div class="quest-hud-actions">
       <button class="btn btn-small btn-ghost" id="questPauseBtn" type="button">Пауза</button>
@@ -718,16 +724,19 @@
         обсерватории и запустить сигнал. Каждый стабилизированный модуль добавляет 15 секунд.
       </p>
 
+      <div class="quest-log" id="questLog" aria-live="polite">
+        <p class="is-ok"><span>[OK]</span> канал POLARIS активен</p>
+      </div>
+
       <div class="quest-module-grid" id="questModules"></div>
 
       <div class="quest-rules">
         <div>
           <h4>Как играть</h4>
           <ul>
-            <li>Соберите по два разных кристалла в каждом модуле — всего восемь.</li>
-            <li>Карта неба: выберите два объекта. Солнечная система: откройте две планеты.</li>
-            <li>Наблюдения: измените дату Луны и выберите город. Галерея: откройте два снимка.</li>
-            <li>Когда все кристаллы собраны, нажмите «Запустить сияние».</li>
+            <li>Соберите по два кристалла в каждом модуле: карта неба, планеты, наблюдения и галерея.</li>
+            <li>Повторный объект не считается. За полный модуль дают +15 секунд.</li>
+            <li>Собрав все восемь, стабилизируйте три канала сигнала за 15 секунд.</li>
           </ul>
         </div>
         <div class="quest-panel-stats" id="questPanelStats"></div>
@@ -746,6 +755,37 @@
     </div>
   </div>
 
+  <!-- ==================== СТАБИЛИЗАЦИЯ СИГНАЛА ==================== -->
+  <div class="overlay" id="signalOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <div class="modal signal-modal" role="dialog" aria-modal="true" aria-labelledby="signalTitle">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Закрыть стабилизацию сигнала">
+        <svg class="icon"><use href="#icon-close"></use></svg>
+      </button>
+
+      <p class="eyebrow">Финальный протокол · 31.12.2099</p>
+      <h3 id="signalTitle">Стабилизируйте сигнал</h3>
+      <p class="signal-lead">Магнитная буря ещё держит канал. Зафиксируйте маркер в зелёной зоне на трёх каналах — и новогоднее сияние включится.</p>
+
+      <div class="signal-timer-row">
+        <span>До сброса канала</span>
+        <strong class="signal-timer" id="signalTimer" role="timer">15.0</strong>
+      </div>
+
+      <div class="signal-tracks" id="signalTracks"></div>
+
+      <p class="signal-hint" id="signalHint">Канал 01 · нажмите «Зафиксировать», когда маркер в зелёной зоне.</p>
+
+      <div class="signal-actions">
+        <button class="btn btn-primary" id="signalLock" type="button">
+          <svg class="icon"><use href="#icon-spark"></use></svg>
+          <span>Зафиксировать канал</span>
+        </button>
+        <button class="btn btn-ghost" id="signalCancel" type="button">Вернуться</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== РЕЗУЛЬТАТ МИССИИ ==================== -->
   <div class="overlay quest-result-overlay" id="questResultOverlay" aria-hidden="true">
     <div class="overlay-backdrop" data-close></div>
@@ -754,12 +794,14 @@
         <svg class="icon"><use href="#icon-close"></use></svg>
       </button>
       <div class="quest-confetti" id="questConfetti" aria-hidden="true"></div>
+      <div class="quest-garland" id="questGarland" aria-hidden="true"></div>
       <span class="quest-result-emblem" id="questResultEmblem" aria-hidden="true">
         <svg class="icon"><use href="#icon-snow"></use></svg>
       </span>
       <p class="eyebrow" id="questResultKicker">Миссия завершена</p>
       <h3 id="questResultTitle">Сигнал восстановлен</h3>
       <p class="quest-result-text" id="questResultText"></p>
+      <p class="quest-newyear" id="questNewYear" hidden>С Новым 2100 годом!</p>
       <div class="quest-result-stats" id="questResultStats"></div>
       <p class="quest-result-best" id="questResultBest"></p>
       <div class="quest-result-actions">
