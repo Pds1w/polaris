@@ -722,7 +722,7 @@
       if ("letterSpacing" in ctx) ctx.letterSpacing = "2px";
 
       var labelSize = width < 600 ? 9 : width < 900 ? 10.5 : 12;
-      ctx.font = "600 " + labelSize + "px Manrope, Segoe UI, sans-serif";
+      ctx.font = "600 " + labelSize + "px Segoe UI, sans-serif";
 
       // Активное созвездие рисуем последним, чтобы его подпись не перекрывалась.
       var labels = CONSTELLATIONS.slice().sort(function (a, b) {
@@ -779,7 +779,7 @@
 
       // подписи самых ярких звёзд
       if (zoom >= 1.15) {
-        ctx.font = "500 10px Manrope, Segoe UI, sans-serif";
+        ctx.font = "500 10px Segoe UI, sans-serif";
         ctx.textAlign = "center";
         CONSTELLATIONS.forEach(function (constellation) {
           constellation.stars.forEach(function (star, starIndex) {

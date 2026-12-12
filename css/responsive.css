@@ -13,14 +13,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .quick-card {
-    min-height: 220px;
-  }
-
   .sky-layout {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
@@ -40,9 +32,7 @@
     max-height: 0;
     overflow: hidden;
     border-top: 1px solid transparent;
-    background: rgba(5, 10, 19, 0.97);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #080c15;
     transition: max-height 0.4s var(--ease), border-color 0.3s ease;
   }
 
@@ -71,7 +61,6 @@
   }
 
   .mobile-link.is-active {
-    background: rgba(165, 224, 255, 0.07);
     color: var(--ice-bright);
   }
 
@@ -117,21 +106,8 @@
   }
 
   .hero {
-    height: auto;
-    min-height: 730px;
-  }
-
-  .hero-content {
-    padding-top: calc(var(--header-h) + 64px);
-    padding-bottom: 110px;
-  }
-
-  .hero-scroll {
-    display: none;
-  }
-
-  .home-cards {
-    margin-top: -42px;
+    min-height: 0;
+    padding: 130px 0 64px;
   }
 
   .section-heading {
@@ -149,15 +125,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
-    padding-top: calc(var(--header-h) + 40px);
-  }
-
-  .page-head-badges {
-    padding-bottom: 0;
-  }
-
-  .about-strip {
-    flex-wrap: wrap;
+    padding-top: 96px;
   }
 
   .planet-modal {
@@ -203,6 +171,24 @@
     border-right: 1px solid var(--line-strong);
     border-radius: 0;
   }
+
+  .quest-banner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .quest-banner-side {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .quest-banner-progress {
+    text-align: left;
+  }
+
+  .quest-hud {
+    width: calc(100% - 24px);
+  }
 }
 
 @media (max-width: 720px) {
@@ -211,37 +197,16 @@
   }
 
   .hero {
-    min-height: 680px;
+    padding: 118px 0 54px;
     background-position: center 38%;
   }
 
-  .hero-content {
-    padding-top: calc(var(--header-h) + 48px);
-    padding-bottom: 90px;
-  }
-
   .hero h1 {
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: clamp(2rem, 8vw, 2.8rem);
   }
 
   .hero-lead {
     font-size: 0.94rem;
-  }
-
-  .hero-stats {
-    margin-top: 34px;
-  }
-
-  .hero-stats li {
-    padding: 0 16px;
-  }
-
-  .hero-stats strong {
-    font-size: 17px;
-  }
-
-  .hero-stats span {
-    font-size: 8.5px;
   }
 
   .hero-credit {
@@ -249,27 +214,7 @@
   }
 
   .home-body {
-    padding-bottom: 64px;
-  }
-
-  .quick-section {
-    margin-top: 56px;
-  }
-
-  .quick-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .quick-card {
-    min-height: 0;
-    padding: 22px;
-  }
-
-  .about-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 40px;
-    padding: 22px;
+    padding-bottom: 56px;
   }
 
   .gallery-toolbar {
@@ -440,15 +385,84 @@
   .favorites-list {
     padding: 0 14px 16px;
   }
+
+  body.quest-active #main {
+    padding-bottom: 210px;
+  }
+
+  .quest-banner {
+    padding: 18px;
+  }
+
+  .quest-banner-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .quest-banner-side .btn {
+    flex: 1;
+  }
+
+  .quest-modal-body {
+    padding: 22px 20px 0;
+  }
+
+  .quest-modal-actions {
+    padding: 14px 20px 18px;
+  }
+
+  .quest-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quest-story {
+    font-size: 12.5px;
+  }
+
+  .quest-result-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quest-hud {
+    width: calc(100% - 20px);
+    gap: 8px 12px;
+  }
+
+  .quest-hud-task {
+    flex-basis: 100%;
+    order: 5;
+  }
+
+  .quest-hud-actions {
+    order: 6;
+    margin-left: 0;
+  }
+
+  .quest-hud-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .quest-hud-mid {
+    margin-left: auto;
+  }
+
+  body.quest-active .toast {
+    bottom: 210px;
+  }
+
+  .signal-modal {
+    padding: 22px 18px;
+  }
+
+  .signal-actions .btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
   .container {
     width: calc(100% - 24px);
-  }
-
-  .brand-sub {
-    display: none;
   }
 
   .brand-name {
@@ -459,7 +473,6 @@
   .brand-mark {
     width: 34px;
     height: 34px;
-    border-radius: 10px;
   }
 
   .brand-mark svg {
@@ -485,7 +498,7 @@
   }
 
   .hero {
-    min-height: 640px;
+    padding: 108px 0 44px;
   }
 
   .hero-actions {
@@ -496,31 +509,12 @@
     width: 100%;
   }
 
-  .hero-stats {
-    gap: 14px 0;
-  }
-
-  .hero-stats li {
-    width: 50%;
-    padding: 0 10px;
-  }
-
-  .hero-stats li:nth-child(3) {
-    margin-top: 10px;
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .hero-stats li:nth-child(4) {
-    margin-top: 10px;
-  }
-
   .card {
     padding: 18px;
   }
 
   .page-head {
-    padding-top: calc(var(--header-h) + 28px);
+    padding-top: 88px;
   }
 
   .page-lead {
@@ -613,177 +607,30 @@
     text-align: center;
     font-size: 11px;
   }
-}
 
-/* ---------- Миссия «Полярный сигнал» ---------- */
-
-@media (max-width: 900px) {
-  .quest-banner {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 18px;
-    padding: 22px;
-  }
-
-  .quest-banner-side {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .quest-banner-progress {
-    text-align: left;
-  }
-
-  .quest-modal {
-    padding: 0;
-  }
-
-  .quest-modal-body {
-    padding: 28px 24px 0;
-  }
-
-  .quest-modal-actions {
-    padding: 14px 24px 20px;
-  }
-
-  .quest-rules {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .quest-hud {
-    width: 300px;
-  }
-}
-
-@media (max-width: 720px) {
-  body.quest-active #main {
-    padding-bottom: 215px;
-  }
-
-  .quest-banner {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin-bottom: 20px;
-    padding: 20px;
-  }
-
-  .quest-banner .quest-emblem {
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
-  }
-
-  .quest-banner .quest-emblem .icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .quest-banner-copy > p {
-    font-size: 12.5px;
-  }
-
-  .quest-banner-side {
-    grid-column: auto;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .quest-banner-progress {
-    text-align: left;
-  }
-
-  .quest-banner-side .btn {
-    width: 100%;
-  }
-
-  .quest-module-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .quest-modal-head {
-    gap: 14px;
-  }
-
-  .quest-modal-head .quest-emblem {
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
-  }
-
-  .quest-modal-head .quest-emblem .icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .quest-story {
-    font-size: 12.5px;
-  }
-
-  .quest-result-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .quest-hud {
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
-    width: auto;
-    padding: 14px;
-  }
-
-  .quest-hud-task {
-    min-height: 0;
-    margin: 8px 0 10px;
-  }
-
-  .quest-hud-actions .btn {
-    flex: 1 1 30%;
-  }
-
-  .quest-finish {
-    flex-basis: 100%;
-  }
-
-  body.quest-active .toast {
-    bottom: 220px;
-  }
-}
-
-@media (max-width: 480px) {
   .quest-banner {
     padding: 16px;
   }
 
   .quest-banner-copy h2 {
-    font-size: 1.25rem;
-  }
-
-  .quest-banner-copy .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.13em;
-  }
-
-  .quest-banner-progress strong {
-    font-size: 22px;
+    font-size: 1.2rem;
   }
 
   .quest-modal-body {
-    padding: 24px 16px 0;
+    padding: 20px 16px 0;
   }
 
   .quest-modal-actions {
-    padding: 12px 16px 18px;
+    padding: 12px 16px 16px;
   }
 
   .quest-modal-head {
-    padding-right: 30px;
+    gap: 12px;
+    padding-right: 28px;
   }
 
   .quest-modal-head h3 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   .quest-modal-head .quest-emblem {
@@ -791,26 +638,21 @@
   }
 
   .quest-module {
-    padding: 12px 12px 16px;
-  }
-
-  .quest-module-icon {
-    width: 34px;
-    height: 34px;
+    padding: 10px 12px 14px;
   }
 
   .quest-result-modal {
-    padding: 30px 16px 24px;
+    padding: 24px 16px 20px;
   }
 
   .quest-result-emblem {
-    width: 70px;
-    height: 70px;
+    width: 46px;
+    height: 46px;
   }
 
   .quest-result-emblem .icon {
-    width: 36px;
-    height: 36px;
+    width: 22px;
+    height: 22px;
   }
 
   .quest-result-actions .btn {
@@ -818,16 +660,39 @@
   }
 
   .quest-hud-kicker {
-    font-size: 9px;
-    letter-spacing: 0.1em;
+    font-size: 10px;
   }
 
   .quest-timer {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .quest-hud-actions .btn {
-    padding: 9px 8px;
+    padding: 8px;
+  }
+
+  .signal-modal {
+    padding: 20px 14px;
+  }
+
+  .signal-modal h3 {
+    font-size: 1.35rem;
+  }
+
+  .signal-track {
+    padding: 10px;
+  }
+
+  .signal-track-bar {
+    height: 24px;
+  }
+
+  .signal-timer {
+    font-size: 18px;
+  }
+
+  .signal-hint {
+    font-size: 11px;
   }
 }
 
@@ -850,67 +715,5 @@
     max-width: 130px;
     overflow: hidden;
     white-space: nowrap;
-  }
-}
-
-/* ---------- Кибер-слой и стабилизация сигнала ---------- */
-
-@media (max-width: 720px) {
-  .signal-modal {
-    padding: 24px 18px;
-  }
-
-  .signal-actions .btn {
-    width: 100%;
-  }
-
-  .quest-garland {
-    gap: 4px;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-terminal {
-    overflow: hidden;
-    font-size: 9.5px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .quest-lights {
-    padding: 0 10px;
-  }
-
-  .quest-hud-meta {
-    font-size: 8px;
-  }
-
-  .quest-log {
-    max-height: 56px;
-    font-size: 9.5px;
-  }
-
-  .signal-modal {
-    padding: 22px 14px;
-  }
-
-  .signal-track-bar {
-    height: 24px;
-  }
-
-  .signal-track-top {
-    font-size: 8px;
-  }
-
-  .signal-timer {
-    font-size: 19px;
-  }
-
-  .signal-hint {
-    font-size: 10.5px;
-  }
-
-  .quest-newyear {
-    font-size: 12px;
   }
 }

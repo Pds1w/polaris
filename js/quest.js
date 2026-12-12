@@ -1,6 +1,6 @@
 /* ==========================================================================
-   POLARIS — quest.js
-   Миссия «Полярный сигнал»: кибер-зима, криокристаллы и цифровое сияние.
+   POLARIS — миссия «Полярный сигнал»
+   Восемь кристаллов в четырёх разделах и простая мини-игра на реакцию.
    ========================================================================== */
 
 (function () {
@@ -10,12 +10,12 @@
     sky: {
       label: "Карта неба",
       icon: "icon-telescope",
-      hint: "Выберите 2 разных объекта на карте"
+      hint: "Выберите 2 разных объекта"
     },
     solar: {
       label: "Солнечная система",
       icon: "icon-planet",
-      hint: "Откройте карточки 2 разных планет"
+      hint: "Откройте 2 разные планеты"
     },
     observatory: {
       label: "Наблюдения",
@@ -25,14 +25,14 @@
     gallery: {
       label: "Галерея",
       icon: "icon-gallery",
-      hint: "Откройте 2 разных снимка NASA"
+      hint: "Откройте 2 разных снимка"
     }
   };
 
   var ORDER = ["sky", "solar", "observatory", "gallery"];
-  var DURATION = 300000;
-  var MODULE_BONUS = 15000;
-  var SIGNAL_TIME = 15000;
+  var DURATION = 5 * 60 * 1000;
+  var MODULE_BONUS = 15 * 1000;
+  var SIGNAL_TIME = 10 * 1000;
   var BEST_KEY = "polaris:quest-best";
 
   var state = {
@@ -45,12 +45,7 @@
     lastPaused: null,
     score: 0,
     best: readBest(),
-    crystals: {
-      sky: [],
-      solar: [],
-      observatory: [],
-      gallery: []
-    }
+    crystals: { sky: [], solar: [], observatory: [], gallery: [] }
   };
 
   var refs = {};
@@ -59,19 +54,14 @@
   var victoryTimer = null;
   var audioCtx = null;
 
-  // Мини-игра «Стабилизация сигнала».
   var signal = {
     open: false,
     startedAt: 0,
     left: SIGNAL_TIME,
-    locked: [false, false, false],
-    offsets: [0, 0.7, 1.4],
-    markers: [],
-    tracks: [],
-    raf: 0
+    locked: false,
+    raf: 0,
+    hiddenAt: 0
   };
-
-  var logLines = [{ text: "канал POLARIS активен", kind: "ok" }];
 
   function byId(id) {
     return document.getElementById(id);
@@ -90,9 +80,9 @@
   }
 
   function formatTime(ms) {
-    var totalSeconds = Math.max(0, Math.ceil(ms / 1000));
-    var minutes = Math.floor(totalSeconds / 60);
-    var seconds = totalSeconds % 60;
+    var total = Math.max(0, Math.ceil(ms / 1000));
+    var minutes = Math.floor(total / 60);
+    var seconds = total % 60;
     return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
   }
 
@@ -131,13 +121,17 @@
   function pulseHud() {
     if (!refs.hud || refs.hud.hidden) return;
     refs.hud.classList.remove("is-pulse");
-    // Перезапуск CSS-анимации.
     void refs.hud.offsetWidth;
     refs.hud.classList.add("is-pulse");
     window.clearTimeout(pulseTimer);
     pulseTimer = window.setTimeout(function () {
       refs.hud.classList.remove("is-pulse");
-    }, 600);
+    }, 500);
+  }
+
+  function hideToast() {
+    var node = byId("toast");
+    if (node) node.classList.remove("is-visible");
   }
 
   /* ---------- Звук ---------- */
@@ -165,7 +159,7 @@
     oscillator.type = type || "sine";
     oscillator.frequency.setValueAtTime(frequency, at);
     gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(volume || 0.035, at + 0.018);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.03, at + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
 
     oscillator.connect(gain);
@@ -184,74 +178,19 @@
     if (!context) return;
 
     var patterns = {
-      start: [
-        [520, 0, 0.1, "triangle", 0.03],
-        [780, 0.09, 0.14, "triangle", 0.025]
-      ],
-      crystal: [
-        [880, 0, 0.08, "sine", 0.025],
-        [1320, 0.055, 0.13, "sine", 0.02]
-      ],
-      module: [
-        [660, 0, 0.1, "triangle", 0.025],
-        [880, 0.09, 0.1, "triangle", 0.025],
-        [1100, 0.18, 0.16, "triangle", 0.022]
-      ],
-      ready: [
-        [523, 0, 0.1, "triangle", 0.03],
-        [659, 0.1, 0.1, "triangle", 0.03],
-        [784, 0.2, 0.1, "triangle", 0.03],
-        [1047, 0.3, 0.24, "triangle", 0.028]
-      ],
-      lock: [
-        [1046, 0, 0.07, "sine", 0.022],
-        [1568, 0.055, 0.1, "sine", 0.018]
-      ],
-      miss: [
-        [220, 0, 0.12, "square", 0.012],
-        [165, 0.1, 0.16, "square", 0.01]
-      ],
-      win: [
-        [523, 0, 0.12, "triangle", 0.03],
-        [659, 0.12, 0.12, "triangle", 0.03],
-        [784, 0.24, 0.12, "triangle", 0.03],
-        [1047, 0.36, 0.3, "triangle", 0.03],
-        [1319, 0.42, 0.32, "sine", 0.02]
-      ],
-      lose: [
-        [330, 0, 0.18, "sawtooth", 0.02],
-        [262, 0.16, 0.2, "sawtooth", 0.018],
-        [196, 0.34, 0.3, "sawtooth", 0.016]
-      ]
+      start: [[520, 0, 0.1], [780, 0.09, 0.14]],
+      crystal: [[880, 0, 0.08], [1320, 0.06, 0.13]],
+      module: [[660, 0, 0.1], [880, 0.09, 0.1], [1100, 0.18, 0.16]],
+      ready: [[523, 0, 0.1], [659, 0.1, 0.1], [784, 0.2, 0.1], [1047, 0.3, 0.24]],
+      lock: [[1046, 0, 0.07], [1568, 0.06, 0.1]],
+      miss: [[220, 0, 0.12], [165, 0.1, 0.16]],
+      win: [[523, 0, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.12], [1047, 0.36, 0.3]],
+      lose: [[330, 0, 0.18], [262, 0.16, 0.2], [196, 0.34, 0.3]]
     };
 
-    var notes = patterns[kind] || [];
-    notes.forEach(function (note) {
-      tone(context, note[0], note[1], note[2], note[3], note[4]);
+    (patterns[kind] || []).forEach(function (note) {
+      tone(context, note[0], note[1], note[2], "triangle", 0.025);
     });
-  }
-
-  /* ---------- Системный лог ---------- */
-
-  function hideToast() {
-    var node = document.getElementById("toast");
-    if (node) node.classList.remove("is-visible");
-  }
-
-  function renderLog() {
-    if (!refs.log) return;
-    refs.log.innerHTML = logLines
-      .map(function (line) {
-        var tag = line.kind === "warn" ? "[!]" : line.kind === "error" ? "[X]" : "[OK]";
-        return '<p class="is-' + line.kind + '"><span>' + tag + "</span>" + line.text + "</p>";
-      })
-      .join("");
-  }
-
-  function logEvent(text, kind) {
-    logLines.push({ text: text, kind: kind || "ok" });
-    if (logLines.length > 3) logLines.shift();
-    renderLog();
   }
 
   /* ---------- Отрисовка ---------- */
@@ -273,13 +212,7 @@
       "is-low",
       state.status === "playing" && !paused && state.remainingMs <= 30000
     );
-
-    if (paused) {
-      refs.timer.textContent = "Пауза";
-      return;
-    }
-
-    refs.timer.textContent = formatTime(state.remainingMs);
+    refs.timer.textContent = paused ? "Пауза" : formatTime(state.remainingMs);
   }
 
   function nextModuleKey() {
@@ -295,7 +228,6 @@
     var active = state.status === "playing" || state.status === "ready";
     refs.hud.hidden = !active;
     document.body.classList.toggle("quest-active", active);
-
     if (!active) return;
 
     var total = totalCrystals();
@@ -307,21 +239,13 @@
     refs.hudCount.textContent = total + " / 8";
     refs.hudFill.style.width = (total / 8) * 100 + "%";
 
-    var percent = Math.round((total / 8) * 100);
-    if (refs.hudSignal) {
-      refs.hudSignal.textContent = "SIGNAL " + (percent < 10 ? "0" : "") + percent + "%";
-    }
-    if (refs.hudNodes) {
-      refs.hudNodes.textContent = "NODE " + (total < 10 ? "0" : "") + total + "/08";
-    }
-
     if (state.status === "ready") {
-      refs.hudTask.textContent = "Все 8 кристаллов собраны. Запустите полярное сияние.";
+      refs.hudTask.textContent = "Все кристаллы собраны. Нажмите «Запустить сияние».";
     } else if (state.manualPaused) {
-      refs.hudTask.textContent = "Миссия на паузе. Нажмите «Продолжить», когда будете готовы.";
+      refs.hudTask.textContent = "Пауза. Продолжите, когда будете готовы.";
     } else if (hasOpenOverlay()) {
-      refs.hudTask.textContent = "Таймер остановлен, пока открыто окно. Закройте его, чтобы продолжить.";
-    } else {
+      refs.hudTask.textContent = "Таймер остановлен, пока открыто окно.";
+    } else if (moduleKey) {
       refs.hudTask.textContent =
         MODULES[moduleKey].label + " · " +
         state.crystals[moduleKey].length + "/2 — " + MODULES[moduleKey].hint;
@@ -343,22 +267,22 @@
     refs.banner.classList.toggle("is-ready", state.status === "ready");
     refs.banner.classList.toggle("is-lost", state.status === "lost");
 
-    var statusText = "Соберите 8 криокристаллов за 5 минут.";
+    var statusText = "Соберите 8 кристаллов за 5 минут.";
     var buttonText = "Начать миссию";
 
     if (state.status === "playing") {
       statusText = isPaused()
-        ? "Пауза · " + total + "/8 · таймер остановлен"
-        : "Миссия идёт · осталось " + formatTime(state.remainingMs) + " · " + total + "/8";
-      buttonText = "Продолжить";
+        ? "Пауза · " + total + "/8"
+        : "Осталось " + formatTime(state.remainingMs) + " · " + total + "/8";
+      buttonText = "Прогресс";
     } else if (state.status === "ready") {
-      statusText = "Все кристаллы собраны. Сигнал готов к запуску.";
+      statusText = "Все кристаллы собраны. Пора включать подсветку.";
       buttonText = "Запустить сияние";
     } else if (state.status === "won") {
-      statusText = "Сигнал восстановлен. Новогоднее сияние горит над Арктикой.";
+      statusText = "Подсветка включена. Можно играть снова.";
       buttonText = "Играть снова";
     } else if (state.status === "lost") {
-      statusText = "Связь потеряна. Попробуйте снова — время ещё есть.";
+      statusText = "Время вышло. Попробуйте ещё раз.";
       buttonText = "Играть снова";
     }
 
@@ -386,25 +310,6 @@
       );
     }).join("");
 
-    var statusLabels = {
-      idle: "Ожидает запуска",
-      playing: "Миссия идёт",
-      ready: "Сигнал готов",
-      won: "Сигнал восстановлен",
-      lost: "Связь потеряна"
-    };
-    var timeLabel =
-      state.status === "playing" || state.status === "ready"
-        ? formatTime(state.remainingMs)
-        : "—";
-    var bestLabel = state.best ? state.best.score + " очков" : "пока нет";
-
-    refs.panelStats.innerHTML =
-      '<div class="quest-stat"><span>Статус</span><strong>' + statusLabels[state.status] + "</strong></div>" +
-      '<div class="quest-stat"><span>Кристаллы · модули</span><strong>' + totalCrystals() + " / 8 · " + completedModules() + " / 4</strong></div>" +
-      '<div class="quest-stat"><span>Осталось</span><strong>' + timeLabel + "</strong></div>" +
-      '<div class="quest-stat quest-stat--accent"><span>Рекорд</span><strong>' + bestLabel + "</strong></div>";
-
     var primaryText = "Начать миссию";
     if (state.status === "playing") primaryText = "Продолжить";
     else if (state.status === "ready") primaryText = "Запустить сияние";
@@ -417,8 +322,8 @@
   function renderBadge() {
     if (!refs.badge) return;
     var total = totalCrystals();
-    var labels = { idle: "!", playing: String(total), ready: "✓", won: "★", lost: "!" };
-    refs.badge.textContent = labels[state.status] || "!";
+    var labels = { idle: "", playing: String(total), ready: "✓", won: "★", lost: "!" };
+    refs.badge.textContent = labels[state.status] || "";
     refs.badge.dataset.state = state.status;
   }
 
@@ -429,38 +334,11 @@
     renderBadge();
   }
 
-  /* ---------- Стабилизация сигнала ---------- */
+  /* ---------- Мини-игра ---------- */
 
-  function signalPosition(index, elapsed) {
-    var speed = 0.00028 + index * 0.00007;
-    var phase = elapsed * speed + signal.offsets[index];
-    var wave = Math.abs((phase % 2) - 1);
+  function signalPosition(elapsed) {
+    var wave = Math.abs(((elapsed * 0.00038) % 2) - 1);
     return 8 + wave * 84;
-  }
-
-  function buildSignalTracks() {
-    if (!refs.signalTracks) return;
-
-    refs.signalTracks.innerHTML = signal.locked
-      .map(function (locked, index) {
-        var stateText = locked ? "захвачен" : index === 0 ? "активен" : "ожидание";
-        return (
-          '<div class="signal-track' + (index === 0 ? " is-active" : "") + '">' +
-          '<div class="signal-track-top">' +
-          "<span>Канал 0" + (index + 1) + "</span>" +
-          '<span class="signal-track-state">' + stateText + "</span>" +
-          "</div>" +
-          '<div class="signal-track-bar">' +
-          '<span class="signal-zone"></span>' +
-          '<span class="signal-marker"></span>' +
-          "</div>" +
-          "</div>"
-        );
-      })
-      .join("");
-
-    signal.tracks = refs.signalTracks.querySelectorAll(".signal-track");
-    signal.markers = refs.signalTracks.querySelectorAll(".signal-marker");
   }
 
   function openSignal() {
@@ -470,21 +348,16 @@
     signal.open = true;
     signal.startedAt = 0;
     signal.left = SIGNAL_TIME;
-    signal.locked = [false, false, false];
-    buildSignalTracks();
+    signal.locked = false;
+    signal.hiddenAt = 0;
 
-    if (refs.signalTimer) {
-      refs.signalTimer.textContent = "15.0";
-      refs.signalTimer.classList.remove("is-low");
-    }
-    if (refs.signalHint) {
-      refs.signalHint.textContent =
-        "Канал 01 · нажмите «Зафиксировать», когда маркер в зелёной зоне.";
-    }
+    if (refs.signalTimer) refs.signalTimer.textContent = "10.0";
+    if (refs.signalTimer) refs.signalTimer.classList.remove("is-low");
+    if (refs.signalHint) refs.signalHint.textContent = "Нажмите кнопку, когда маркер окажется в зелёной зоне.";
+    if (refs.signalTrack) refs.signalTrack.classList.remove("is-locked", "is-miss");
+    if (refs.signalMarker) refs.signalMarker.style.left = "8%";
 
-    logEvent("протокол «Полярное сияние» запущен", "ok");
     playSound("ready");
-
     if (window.Polaris) window.Polaris.openOverlay(refs.signal);
     signal.raf = window.requestAnimationFrame(loopSignal);
   }
@@ -496,21 +369,16 @@
     }
 
     if (!signal.startedAt) signal.startedAt = now;
-
     var elapsed = now - signal.startedAt;
     signal.left = Math.max(0, SIGNAL_TIME - elapsed);
 
     if (refs.signalTimer) {
       refs.signalTimer.textContent = (signal.left / 1000).toFixed(1);
-      refs.signalTimer.classList.toggle("is-low", signal.left <= 5000);
+      refs.signalTimer.classList.toggle("is-low", signal.left <= 3000);
     }
 
-    for (var i = 0; i < signal.markers.length; i += 1) {
-      if (signal.locked[i]) {
-        signal.markers[i].style.left = "50%";
-      } else {
-        signal.markers[i].style.left = signalPosition(i, elapsed).toFixed(1) + "%";
-      }
+    if (refs.signalMarker && !signal.locked) {
+      refs.signalMarker.style.left = signalPosition(elapsed).toFixed(1) + "%";
     }
 
     if (signal.left <= 0) {
@@ -528,52 +396,31 @@
   }
 
   function lockSignal() {
-    if (!signal.open) return;
-
-    var index = signal.locked.indexOf(false);
-    if (index < 0) return;
+    if (!signal.open || signal.locked) return;
 
     var elapsed = performance.now() - signal.startedAt;
-    var position = signalPosition(index, elapsed);
-    var track = signal.tracks[index];
+    var position = signalPosition(elapsed);
 
-    if (Math.abs(position - 50) <= 11) {
-      signal.locked[index] = true;
-      track.classList.remove("is-active", "is-miss");
-      track.classList.add("is-locked");
-      track.querySelector(".signal-track-state").textContent = "захвачен";
-
+    if (Math.abs(position - 50) <= 10) {
+      signal.locked = true;
+      if (refs.signalMarker) refs.signalMarker.style.left = "50%";
+      if (refs.signalTrack) refs.signalTrack.classList.add("is-locked");
+      if (refs.signalHint) refs.signalHint.textContent = "Сигнал стабилен. Включаем подсветку…";
       playSound("lock");
-      logEvent("канал 0" + (index + 1) + " стабилизирован", "ok");
-
-      var next = signal.locked.indexOf(false);
-      if (next < 0) {
-        successSignal();
-      } else {
-        signal.tracks[next].classList.add("is-active");
-        signal.tracks[next].querySelector(".signal-track-state").textContent = "активен";
-        if (refs.signalHint) {
-          refs.signalHint.textContent =
-            "Канал 0" + (next + 1) + " · держите маркер в зелёной зоне.";
-        }
-      }
+      successSignal();
     } else {
-      track.classList.remove("is-miss");
-      void track.offsetWidth;
-      track.classList.add("is-miss");
       playSound("miss");
-      if (refs.signalHint) {
-        refs.signalHint.textContent = "Промах · попробуйте снова, время идёт.";
+      if (refs.signalTrack) {
+        refs.signalTrack.classList.remove("is-miss");
+        void refs.signalTrack.offsetWidth;
+        refs.signalTrack.classList.add("is-miss");
       }
-      logEvent("промах · канал 0" + (index + 1) + " не захвачен", "warn");
+      if (refs.signalHint) refs.signalHint.textContent = "Промах. Попробуйте ещё раз, время идёт.";
     }
   }
 
   function successSignal() {
     stopSignal();
-    if (refs.signalHint) refs.signalHint.textContent = "Сигнал стабилен. Сияние запускается…";
-    logEvent("сигнал стабилен · сияние включено", "ok");
-
     window.setTimeout(function () {
       if (window.Polaris) window.Polaris.closeOverlays(true);
       finishMission();
@@ -582,15 +429,11 @@
 
   function failSignal() {
     stopSignal();
-
     if (window.Polaris) {
       window.Polaris.closeOverlays(true);
-      window.Polaris.toast("Сигнал сорвался. Попробуйте стабилизировать ещё раз.");
+      window.Polaris.toast("Не получилось. Попробуйте стабилизировать сигнал ещё раз.");
     }
-
-    logEvent("сигнал сорвался · канал сброшен", "warn");
     playSound("miss");
-    pulseHud();
     renderAll();
   }
 
@@ -599,33 +442,15 @@
   function addConfetti() {
     if (!refs.confetti) return;
     refs.confetti.innerHTML = "";
-    var colors = ["#7ef0d0", "#a5e0ff", "#a78bfa", "#ffe9a8", "#e2f7ff"];
-    for (var i = 0; i < 30; i += 1) {
+    var colors = ["#a5e0ff", "#7ec8e3", "#ffd98a", "#c3b6ff"];
+    for (var i = 0; i < 18; i += 1) {
       var piece = document.createElement("span");
       piece.style.left = Math.random() * 100 + "%";
       piece.style.background = colors[i % colors.length];
-      piece.style.animationDelay = Math.random() * 0.9 + "s";
-      piece.style.setProperty("--drift", Math.round(Math.random() * 160 - 80) + "px");
-      piece.style.width = Math.random() > 0.5 ? "5px" : "8px";
+      piece.style.animationDelay = Math.random() * 0.8 + "s";
+      piece.style.setProperty("--drift", Math.round(Math.random() * 120 - 60) + "px");
       refs.confetti.appendChild(piece);
     }
-  }
-
-  function buildGarland() {
-    if (!refs.garland) return;
-
-    var colors = ["#7ef0d0", "#ffe9a8", "#a78bfa", "#a5e0ff"];
-    var html = "";
-
-    for (var i = 0; i < 14; i += 1) {
-      var color = colors[i % colors.length];
-      html +=
-        '<i style="background:' + color +
-        ";box-shadow:0 0 9px " + color +
-        ";animation-delay:" + (i * 0.09).toFixed(2) + 's"></i>';
-    }
-
-    refs.garland.innerHTML = html;
   }
 
   function showResult(won, isRecord) {
@@ -638,35 +463,28 @@
 
     refs.result.classList.toggle("is-win", won);
     refs.result.classList.toggle("is-loss", !won);
-    refs.resultKicker.textContent = won
-      ? "Протокол выполнен · 31 декабря 2099"
-      : "Связь потеряна · сигнал не восстановлен";
-    refs.resultTitle.textContent = won ? "Сигнал восстановлен" : "Метель победила";
+    refs.resultKicker.textContent = won ? "Миссия выполнена" : "Время вышло";
+    refs.resultTitle.textContent = won ? "Сигнал восстановлен" : "Миссия провалена";
     refs.resultText.textContent = won
-      ? "Цифровое полярное сияние снова горит над Мурманском. Новогодняя иллюминация Арктики включена, а данные станции POLARIS в безопасности."
-      : "Магнитная буря оборвала канал раньше времени. Криокристаллы рассеялись по обсерватории — соберите их ещё раз и запустите сияние.";
-
-    if (refs.newyear) refs.newyear.hidden = !won;
-    if (refs.garland) refs.garland.hidden = !won;
+      ? "Подсветка станции включена. Данные собраны, можно встречать Новый год."
+      : "Пять минут прошли, кристаллы снова разлетелись по обсерватории. Попробуйте ещё раз.";
 
     refs.resultEmblem.innerHTML =
       '<svg class="icon"><use href="#' + (won ? "icon-spark" : "icon-snow") + '"></use></svg>';
 
     refs.resultStats.innerHTML =
       '<div><span>Кристаллы</span><strong>' + total + " / 8</strong></div>" +
-      '<div><span>Модули</span><strong>' + modules + " / 4</strong></div>" +
+      '<div><span>Разделы</span><strong>' + modules + " / 4</strong></div>" +
       '<div><span>Время</span><strong>' + formatTime(elapsed) + "</strong></div>" +
       '<div><span>Очки</span><strong>' + state.score + "</strong></div>";
 
     refs.resultBest.textContent = isRecord
-      ? "Новый рекорд! Лучший результат: " + state.score + " очков."
+      ? "Новый рекорд: " + state.score + " очков."
       : state.best
         ? "Лучший результат: " + state.best.score + " очков."
         : "";
 
-    refs.resultAgain.querySelector("span").textContent = won
-      ? "Играть снова"
-      : "Попробовать снова";
+    refs.resultAgain.querySelector("span").textContent = won ? "Играть снова" : "Попробовать снова";
 
     if (won) addConfetti();
     else refs.confetti.innerHTML = "";
@@ -706,13 +524,9 @@
     window.clearTimeout(victoryTimer);
     victoryTimer = window.setTimeout(function () {
       document.body.classList.remove("quest-victory");
-    }, 6500);
+    }, 6000);
 
-    if (window.Polaris) {
-      window.Polaris.closeOverlays(true);
-    }
-
-    logEvent("протокол выполнен · 2100", "ok");
+    if (window.Polaris) window.Polaris.closeOverlays(true);
     playSound("win");
     showResult(true, isRecord);
   }
@@ -729,11 +543,7 @@
     document.body.classList.remove("quest-active");
     document.body.classList.remove("quest-victory");
 
-    if (window.Polaris) {
-      window.Polaris.closeOverlays(true);
-    }
-
-    logEvent("связь потеряна · канал закрыт", "error");
+    if (window.Polaris) window.Polaris.closeOverlays(true);
     playSound("lose");
     showResult(false, false);
   }
@@ -745,26 +555,25 @@
     var delta = now - state.lastTick;
     state.lastTick = now;
 
-    if (state.status === "playing") {
-      var paused = isPaused();
+    if (state.status !== "playing") return;
 
-      if (!paused) {
-        state.remainingMs -= delta;
-        if (state.remainingMs <= 0) {
-          state.remainingMs = 0;
-          renderTimer();
-          loseMission();
-          return;
-        }
+    var paused = isPaused();
+
+    if (!paused) {
+      state.remainingMs -= delta;
+      if (state.remainingMs <= 0) {
+        state.remainingMs = 0;
+        loseMission();
+        return;
       }
+    }
 
-      renderTimer();
-      renderBanner();
+    renderTimer();
+    renderBanner();
 
-      if (paused !== state.lastPaused) {
-        state.lastPaused = paused;
-        renderHud();
-      }
+    if (paused !== state.lastPaused) {
+      state.lastPaused = paused;
+      renderHud();
     }
   }
 
@@ -779,26 +588,19 @@
     state.lastTick = Date.now();
     state.lastPaused = null;
     state.score = 0;
-    state.crystals = {
-      sky: [],
-      solar: [],
-      observatory: [],
-      gallery: []
-    };
+    state.crystals = { sky: [], solar: [], observatory: [], gallery: [] };
 
     stopSignal();
-    logLines = [{ text: "миссия запущена · 05:00", kind: "ok" }];
-    renderLog();
 
     if (window.Polaris) {
       window.Polaris.closeOverlays(true);
       window.Polaris.showRoute("home");
-      window.Polaris.toast("Миссия началась: соберите 8 криокристаллов");
+      window.Polaris.toast("Миссия началась. Соберите 8 кристаллов.");
     }
 
     document.body.classList.remove("quest-victory");
-    refs.result.classList.remove("is-win", "is-loss");
-    refs.confetti.innerHTML = "";
+    if (refs.result) refs.result.classList.remove("is-win", "is-loss");
+    if (refs.confetti) refs.confetti.innerHTML = "";
     renderAll();
     pulseHud();
     playSound("start");
@@ -807,7 +609,7 @@
   function restartMission() {
     var needsConfirm = state.status === "playing" || state.status === "ready";
     if (needsConfirm) {
-      var ok = window.confirm("Начать миссию заново? Собранные криокристаллы будут потеряны.");
+      var ok = window.confirm("Начать заново? Собранные кристаллы пропадут.");
       if (!ok) return;
     }
     startMission();
@@ -819,9 +621,7 @@
     state.lastTick = Date.now();
     renderAll();
     if (window.Polaris) {
-      window.Polaris.toast(
-        state.manualPaused ? "Пауза: таймер остановлен" : "Продолжаем миссию"
-      );
+      window.Polaris.toast(state.manualPaused ? "Пауза" : "Продолжаем");
     }
   }
 
@@ -846,7 +646,7 @@
     if (!detail || state.status !== "playing") return;
 
     if (state.manualPaused) {
-      if (window.Polaris) window.Polaris.toast("Миссия на паузе. Нажмите «Продолжить».");
+      if (window.Polaris) window.Polaris.toast("Миссия на паузе");
       return;
     }
 
@@ -860,16 +660,12 @@
     var list = state.crystals[moduleKey];
 
     if (list.indexOf(id) >= 0) {
-      if (window.Polaris) window.Polaris.toast("Этот кристалл уже в коллекторе");
-      logEvent("кристалл уже в коллекторе", "warn");
+      if (window.Polaris) window.Polaris.toast("Этот объект уже выбран");
       return;
     }
 
     if (list.length >= 2) {
-      if (window.Polaris) {
-        window.Polaris.toast("Модуль «" + MODULES[moduleKey].label + "» уже стабилизирован");
-      }
-      logEvent("модуль уже стабилизирован", "warn");
+      if (window.Polaris) window.Polaris.toast("В этом разделе уже всё собрано");
       return;
     }
 
@@ -886,24 +682,15 @@
     if (total >= 8) {
       state.status = "ready";
       state.manualPaused = false;
-      if (window.Polaris) {
-        window.Polaris.toast("Все 8 криокристаллов собраны! Запустите полярное сияние.");
-      }
-      logEvent("все кристаллы собраны · сигнал готов", "ok");
+      if (window.Polaris) window.Polaris.toast("Все 8 кристаллов собраны. Запустите сияние!");
       playSound("ready");
     } else if (moduleComplete) {
       if (window.Polaris) {
-        window.Polaris.toast(
-          "Модуль «" + MODULES[moduleKey].label + "» стабилизирован · +15 секунд"
-        );
+        window.Polaris.toast("Раздел «" + MODULES[moduleKey].label + "» собран · +15 секунд");
       }
-      logEvent("модуль «" + MODULES[moduleKey].label + "» +15 с", "ok");
       playSound("module");
     } else {
-      if (window.Polaris) {
-        window.Polaris.toast("+1 криокристалл · " + title);
-      }
-      logEvent("+1 кристалл · " + title, "ok");
+      if (window.Polaris) window.Polaris.toast("+1 кристалл · " + title);
       playSound("crystal");
     }
 
@@ -920,8 +707,6 @@
     refs.hudCount = byId("questHudCount");
     refs.hudFill = byId("questHudFill");
     refs.hudTask = byId("questHudTask");
-    refs.hudSignal = byId("questSignal");
-    refs.hudNodes = byId("questNodes");
     refs.pauseBtn = byId("questPauseBtn");
     refs.finishBtn = byId("questFinish");
     refs.openHud = byId("questOpenHud");
@@ -932,7 +717,6 @@
     refs.bannerBtn = byId("questBannerBtn");
     refs.panel = byId("questOverlay");
     refs.modules = byId("questModules");
-    refs.panelStats = byId("questPanelStats");
     refs.panelPrimary = byId("questPanelPrimary");
     refs.panelRestart = byId("questPanelRestart");
     refs.result = byId("questResultOverlay");
@@ -944,11 +728,9 @@
     refs.resultAgain = byId("questResultAgain");
     refs.resultEmblem = byId("questResultEmblem");
     refs.confetti = byId("questConfetti");
-    refs.garland = byId("questGarland");
-    refs.newyear = byId("questNewYear");
-    refs.log = byId("questLog");
     refs.signal = byId("signalOverlay");
-    refs.signalTracks = byId("signalTracks");
+    refs.signalTrack = byId("signalTrack");
+    refs.signalMarker = byId("signalMarker");
     refs.signalTimer = byId("signalTimer");
     refs.signalHint = byId("signalHint");
     refs.signalLock = byId("signalLock");
@@ -956,7 +738,6 @@
 
     if (!refs.hud || !refs.panel || !refs.result || !refs.signal) return;
 
-    // Шкала из восьми кристаллов.
     if (refs.crystals) {
       refs.crystals.innerHTML = new Array(9).join('<span class="quest-crystal"></span>');
     }
@@ -976,7 +757,15 @@
     if (refs.openHud) refs.openHud.addEventListener("click", openPanel);
     if (refs.pauseBtn) refs.pauseBtn.addEventListener("click", togglePause);
     if (refs.finishBtn) refs.finishBtn.addEventListener("click", openSignal);
-    if (refs.bannerBtn) refs.bannerBtn.addEventListener("click", onPrimaryAction);
+    if (refs.bannerBtn) {
+      refs.bannerBtn.addEventListener("click", function () {
+        if (state.status === "playing") {
+          openPanel();
+          return;
+        }
+        onPrimaryAction();
+      });
+    }
     if (refs.panelPrimary) refs.panelPrimary.addEventListener("click", onPrimaryAction);
     if (refs.panelRestart) refs.panelRestart.addEventListener("click", restartMission);
     if (refs.resultAgain) refs.resultAgain.addEventListener("click", startMission);
@@ -995,16 +784,13 @@
 
     document.addEventListener("keydown", function (event) {
       if (!signal.open) return;
-
       if (event.code === "Space") {
         event.preventDefault();
         lockSignal();
       }
-
       if (event.key === "Escape") stopSignal();
     });
 
-    var signalHiddenAt = 0;
     document.addEventListener("visibilitychange", function () {
       state.lastTick = Date.now();
 
@@ -1013,19 +799,15 @@
         renderBanner();
       }
 
-      // Пока вкладка скрыта, мини-игра не должна сгорать.
-      if (signal.open) {
-        if (document.hidden) {
-          signalHiddenAt = performance.now();
-        } else if (signalHiddenAt) {
-          signal.startedAt += performance.now() - signalHiddenAt;
-          signalHiddenAt = 0;
-        }
+      if (!signal.open) return;
+      if (document.hidden) {
+        signal.hiddenAt = performance.now();
+      } else if (signal.hiddenAt) {
+        signal.startedAt += performance.now() - signal.hiddenAt;
+        signal.hiddenAt = 0;
       }
     });
 
-    buildGarland();
-    renderLog();
     renderAll();
     timerId = window.setInterval(loop, 250);
   }
@@ -1044,7 +826,7 @@
       return {
         open: signal.open,
         left: Math.max(0, Math.round(signal.left)),
-        locked: signal.locked.slice()
+        locked: signal.locked
       };
     },
     setSignalLeft: function (ms) {
