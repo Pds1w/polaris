@@ -34,6 +34,7 @@
   var MODULE_BONUS = 15 * 1000;
   var SIGNAL_TIME = 10 * 1000;
   var BEST_KEY = "polaris:quest-best";
+  // TODO: сохранять активную миссию, сейчас при перезагрузке она сбрасывается.
 
   var state = {
     status: "idle",
